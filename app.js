@@ -1,50 +1,55 @@
-class Library {
+class Shop {
     constructor() {
-        this.books = []
+        this.mobiles = []
     }
 
-    addBooks(books) {
-        this.books.push(...books)
+    addmobiles(mobiles) {
+        this.mobiles.push(...mobiles)
     }
 
-    listAllBooks() {
-        this.books.forEach((book) => {
-            book.printinfo()
+    listallmobiles() {
+        this.mobiles.forEach((mobile) => {
+            mobile.printinfo()
         })
     }
 }
 
-class Book {
-    constructor(name, author, isbn, price) {
+class Mobile {
+    constructor(name, brand, price, stock) {
         this.name = name
-        this.author = author
-        this.isbn = isbn
+        this.brand = brand
         this.price = price
-        this.isReadStatus = false
+        this.stock = stock
+        this.isSold = false
     }
 
     printinfo() {
-        console.log(`${this.isReadStatus ? "✅" : "❌"} Book Name: ${this.name}, Author: ${this.author}, ISBN: ${this.isbn}, Price: ₹${this.price}, Status: ${this.isReadStatus ? "Read It" : "Not Read It"}`)
+        console.log(`${this.isSold ? "🔴 Sold" : "🟢 Available"} | ${this.brand} ${this.name} | ₹${this.price} | Stock: ${this.stock}`)
     }
 
-    changeReadStatus() {
-        this.isReadStatus = !this.isReadStatus
+    sellMobile() {
+        if (this.stock > 0) {
+            this.stock--
+            if (this.stock === 0) {
+                this.isSold = true
+            }
+        } else {
+            console.log("Out of stock ❌")
+        }
     }
 }
 
+let shop = new Shop()
 
-let library = new Library()
+let m1 = new Mobile("Galaxy S23", "Samsung", 70000, 2)
+let m2 = new Mobile("iPhone 14", "Apple", 80000, 1)
+let m3 = new Mobile("Nothing Phone 2", "Nothing", 45000, 3)
 
-let book1 = new Book("Eat That Frog", "Brian Tracy", "545432356", 300)
-let book2 = new Book("Atomic Habits", "James Clear", "9780735211292", 550)
-let book3 = new Book("Rich Dad Poor Dad", "Robert Kiyosaki", "9781612680194", 400)
-let book4 = new Book("The Alchemist", "Paulo Coelho", "9780061122415", 350)
-
-
-library.addBooks([book1, book2, book3, book4])
-
-book2.changeReadStatus()
-book4.changeReadStatus()
+shop.addmobiles([m1, m2, m3])
 
 
-library.listAllBooks()
+m1.sellMobile()
+m2.sellMobile()
+m3.sellMobile()
+
+shop.listallmobiles()

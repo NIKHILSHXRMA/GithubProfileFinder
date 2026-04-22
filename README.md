@@ -1,16 +1,17 @@
-# 📚 Library Management System (JavaScript)
+# 📱 Mobile Shop Management System (JavaScript OOP)
 
-A simple **Library Management System** built using **JavaScript (OOP concepts)**.
-This project allows you to manage books, track reading status, and display book details.
+A simple **Mobile Shop Management System** built using **JavaScript (Object-Oriented Programming)**.
+This project simulates how a mobile shop manages products, stock, and sales status.
 
 ---
 
 ## 🚀 Features
 
-* ➕ Add multiple books
-* 📖 Display all books
-* 🔄 Change read/unread status
-* 🧠 Built using Object-Oriented Programming (Classes)
+* 📦 Add multiple mobiles
+* 📱 Display all mobiles
+* 🟢 Show Available / 🔴 Sold status
+* 📊 Manage stock
+* 🧠 Built using OOP concepts
 
 ---
 
@@ -23,8 +24,8 @@ This project allows you to manage books, track reading status, and display book 
 
 ## 📂 Project Structure
 
-```
-📁 Library-Management-System
+```id="h2x9ps"
+📁 Mobile-Shop-Management-System
  ┣ 📄 index.js
  ┗ 📄 README.md
 ```
@@ -33,45 +34,49 @@ This project allows you to manage books, track reading status, and display book 
 
 ## ⚙️ How It Works
 
-1. Create a `Library` instance
-2. Create multiple `Book` objects
-3. Add books to the library
-4. Change reading status (optional)
-5. Display all books
+1. Create a `Shop` instance
+2. Create multiple `Mobile` objects
+3. Add mobiles to the shop
+4. Sell mobiles (reduce stock)
+5. Display all mobiles with status
 
 ---
 
 ## 💻 Example Code
 
-```js
-let library = new Library()
+```js id="5p1k2d"
+let shop = new Shop()
 
-let book1 = new Book("Eat That Frog", "Brian Tracy", "545432356", 300)
-let book2 = new Book("Atomic Habits", "James Clear", "9780735211292", 550)
+let m1 = new Mobile("Galaxy S23", "Samsung", 70000, 2)
+let m2 = new Mobile("iPhone 14", "Apple", 80000, 1)
+let m3 = new Mobile("Nothing Phone 2", "Nothing", 45000, 3)
 
-library.addBooks([book1, book2])
+shop.addmobiles([m1, m2, m3])
 
-book2.changeReadStatus()
+m1.sellMobile()
+m1.sellMobile()
 
-library.listAllBooks()
+shop.listallmobiles()
 ```
 
 ---
 
 ## 📌 Output
 
-```
-❌ Book Name: Eat That Frog, Author: Brian Tracy, ISBN: 545432356, Price: ₹300, Status: Not Read It
-✅ Book Name: Atomic Habits, Author: James Clear, ISBN: 9780735211292, Price: ₹550, Status: Read It
+```id="9k3p2s"
+🔴 Sold | Samsung Galaxy S23 | ₹70000 | Stock: 0
+🟢 Available | Apple iPhone 14 | ₹80000 | Stock: 1
+🟢 Available | Nothing Phone 2 | ₹45000 | Stock: 3
 ```
 
 ---
 
 ## 🔥 Future Improvements
 
-* 🔍 Search book by ISBN
-* ❌ Remove book
-* 📊 Count total books
+* 🔍 Search mobile by brand
+* ❌ Remove mobile
+* 📊 Calculate total stock
+* 💰 Calculate total shop value
 * 🌐 Add UI using HTML/CSS
 * 💾 Store data using Local Storage
 
