@@ -1,11 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Profile Finder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <script src="app.js"></script>
+
+<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen flex items-center justify-center text-white">
+
+  <!-- Container -->
+  <div class="w-full max-w-4xl p-6">
+
+    <!-- Heading -->
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-bold tracking-tight">GitHub Profile Finder</h1>
+      <p class="text-gray-400 mt-2">Search any GitHub user and view their profile</p>
+    </div>
+
+    <!-- Search Box -->
+    <div class="bg-gray-800 p-4 rounded-2xl shadow-lg flex items-center gap-3">
+      <input 
+        type="text" 
+        placeholder="Enter GitHub username..." 
+        class="inp flex-1 bg-gray-900 text-white px-4 py-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"
+      >
+      <button class=" btn bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-xl font-semibold transition duration-200">
+        Search
+      </button>
+    </div>
+
+    <!-- Profile Card -->
+    <div class=" card mt-8 bg-gray-800 rounded-2xl shadow-xl p-6 flex flex-col md:flex-row items-center md:items-start gap-6">
+
+      
+
+  </div>
+<script src="app.js"></script>
 </body>
 </html>
